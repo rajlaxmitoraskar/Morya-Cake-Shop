@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morya Cake Shop - Customer Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- General Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            /* नवीन बॅकग्राउंड डिझाइन */
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1f9 100%);
+            min-height: 100vh;
+        }
+
+        /* --- Navigation --- */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #a020f0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #a020f0;
+        }
+
+        /* --- Page Hero Section --- */
+        .page-hero {
+            padding: 140px 20px 40px;
+            text-align: center;
+        }
+
+        .page-hero h2 {
+            font-size: 2.5em;
+            color: #a020f0;
+            margin-bottom: 10px;
+        }
+
+        .page-hero p {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        /* --- Form Section --- */
+        .form-section {
+            padding: 40px 0 80px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* बॅकग्राउंड डेकोरेशन */
+        .form-section::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 50%;
+            top: 10%;
+            left: 15%;
+            z-index: -1;
+        }
+
+        .form-col {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .form-col h3 {
+            color: #444;
+            margin-bottom: 30px;
+            font-size: 1.6em;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            color: #a020f0;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            outline: none;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            border-color: #a020f0;
+            background: #fff;
+        }
+
+        .login-btn-form {
+            width: 100%;
+            background: linear-gradient(to right, #a020f0, #ff69b4);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(160, 32, 240, 0.3);
+        }
+
+        .login-btn-form:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(160, 32, 240, 0.4);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9em;
+        }
+
+        .form-footer a {
+            color: #a020f0;
+            font-weight: 600;
+        }
+
+        .form-footer a:hover {
+            color: #ff69b4;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #333;
+            color: #f4f4f4;
+            padding: 50px 0 0;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            color: #ff69b4;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .footer-col p {
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li a {
+            color: #ccc;
+            line-height: 2.5;
+            transition: 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #ff69b4;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5em;
+            margin-right: 15px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ff69b4;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #222;
+            border-top: 1px solid #444;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .form-col {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo"><span>M O R Y A</span> Cake Shop</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i></a></li>
+                    <li><a href="ViewCartServlet"><i class="fas fa-shopping-cart"></i></a></li>
+                    <li><span id="nav-user-area"><a href="login.html" class="active"
+                                style="color:#a020f0;">Login</a></span></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <script>
+        function toggleDropdown(event) {
+            event.stopPropagation();
+            document.getElementById("myDropdown").classList.toggle("show");
+        }
+        window.onclick = function (event) {
+            if (!event.target.matches('.dropbtn') && !event.target.matches('.fa-ellipsis-v')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+    </script>
+
+    <section class="page-hero">
+        <div class="container">
+            <h2>Welcome Back!</h2>
+            <p>Login to enjoy your favorite treats.</p>
+        </div>
+    </section>
+
+    <main class="form-section">
+        <div class="form-col">
+            <h3>Customer Sign In</h3>
+            <form action="LoginServlet" method="POST">
+                <div class="form-group">
+                    <label>Username / Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="username" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn-form">Login</button>
+            </form>
+
+            <div class="form-footer">
+                <p><a href="forgot_password.html">Forgot Password?</a></p>
+                <p style="margin-top: 10px;">Don't have an account? <a href="Register.html">Register Now</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Morya Cake Shop</h4>
+                    <p>Taste the Sweetness of Tradition. Quality cakes baked with love for every celebration.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="menu.html">Full Menu</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt" style="color:#ff69b4;"></i> Kolhapur, Maharashtra, India</p>
+                    <p><i class="fas fa-phone" style="color:#ff69b4;"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope" style="color:#ff69b4;"></i> order@moryacake.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Morya Cake Shop. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+<script>
+    fetch('SessionServlet').then(r => r.json()).then(d => {
+        const el = document.getElementById('nav-user-area');
+        if (!el) return;
+        if (d.loggedIn) {
+            el.parentElement.style.display = "flex";
+            el.parentElement.style.alignItems = "center";
+            el.parentElement.style.gap = "15px";
+            el.innerHTML = `
+                <span style="color:#a020f0;font-weight:600;font-size:0.9em;">Hi, ${d.username}! 👋</span>
+                <a href="MyOrdersServlet" style="text-decoration:none; color:#333; font-weight:600; font-size:0.9em; border-bottom:2px solid #ff69b4;">My Orders</a>
+                <a href="LogoutServlet" style="color:#e74c3c;font-weight:600;text-decoration:none;padding:5px 12px;border:2px solid #e74c3c;border-radius:20px;transition:0.3s;font-size:0.85em;" onmouseover="this.style.backgroundColor='#e74c3c';this.style.color='white'" onmouseout="this.style.backgroundColor='transparent';this.style.color='#e74c3c'">Logout</a>`;
+        }
+    }).catch(() => { });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const error = urlParams.get('error');
+    if (error === 'incorrect_password') {
+        Swal.fire({
+            icon: 'error',
+            title: 'Login Failed',
+            text: 'Incorrect Password!',
+            confirmButtonColor: '#a020f0',
+            width: '320px',
+            padding: '1.25rem'
+        });
+    } else if (error === 'user_not_found') {
+        Swal.fire({
+            icon: 'warning',
+            title: 'User Not Found',
+            text: 'Please register first.',
+            confirmButtonText: 'Register Now',
+            showCancelButton: true,
+            confirmButtonColor: '#a020f0',
+            width: '320px',
+            padding: '1.25rem'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = 'Register.html';
+            }
+        });
+    } else if (urlParams.get('msg') === 'registered') {
+        Swal.fire({
+            icon: 'success',
+            title: 'Welcome!',
+            text: 'Registration successful!',
+            confirmButtonColor: '#a020f0',
+            width: '320px',
+            padding: '1.25rem'
+        });
+    } else if (urlParams.get('msg') === 'pwd_reset') {
+        Swal.fire({
+            icon: 'success',
+            title: 'Success!',
+            text: 'Password reset successful!',
+            confirmButtonColor: '#a020f0',
+            width: '320px',
+            padding: '1.25rem'
+        });
+    } else if (error === 'login_required') {
+        Swal.fire({
+            icon: 'info',
+            title: 'Login Required',
+            text: 'Please login to add items.',
+            confirmButtonColor: '#a020f0',
+            width: '320px',
+            padding: '1.25rem'
+        });
+    }
+</script>
+
+</html>

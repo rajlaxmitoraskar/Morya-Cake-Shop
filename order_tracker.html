@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track My Order - Morya Cake Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f0ff 0%, #ffe4f0 100%);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 65px;
+        }
+
+        .logo {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #a020f0;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #a020f0;
+        }
+
+        /* PAGE CONTENT */
+        .page-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title h1 {
+            font-size: 2.2em;
+            color: #a020f0;
+            font-weight: 700;
+        }
+
+        .page-title p {
+            color: #777;
+            margin-top: 8px;
+            font-size: 1em;
+        }
+
+        /* SEARCH BOX */
+        .search-box {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 40px;
+            box-shadow: 0 15px 40px rgba(160, 32, 240, 0.1);
+            margin-bottom: 35px;
+            border: 1px solid #f0e0ff;
+        }
+
+        .search-box h3 {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-box h3 i {
+            color: #a020f0;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #e8d5ff;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95em;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #a020f0;
+        }
+
+        .btn-track {
+            background: linear-gradient(135deg, #a020f0, #ff69b4);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-track:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(160, 32, 240, 0.35);
+        }
+
+        /* ORDER RESULT CARD */
+        .order-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(160, 32, 240, 0.12);
+            border: 1px solid #f0e0ff;
+            overflow: hidden;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .order-header {
+            background: linear-gradient(135deg, #a020f0, #ff69b4);
+            color: white;
+            padding: 25px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-header .order-id {
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        .order-header .order-date {
+            font-size: 0.9em;
+            opacity: 0.85;
+            margin-top: 5px;
+        }
+
+        .status-badge {
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1em;
+            background: rgba(255, 255, 255, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .order-body {
+            padding: 35px;
+        }
+
+        /* TRACKER STEPS */
+        .tracker {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 10px 0 45px 0;
+            padding: 0 10px;
+        }
+
+        .tracker::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: #eee;
+            z-index: 0;
+        }
+
+        .tracker-progress {
+            position: absolute;
+            top: 28px;
+            left: 10%;
+            height: 4px;
+            background: linear-gradient(90deg, #a020f0, #ff69b4);
+            z-index: 1;
+            transition: width 1s ease;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            border: 3px solid #ddd;
+            background: white;
+            color: #ccc;
+            transition: all 0.5s;
+        }
+
+        .step.completed .step-icon {
+            background: linear-gradient(135deg, #a020f0, #ff69b4);
+            border-color: #a020f0;
+            color: white;
+            box-shadow: 0 5px 15px rgba(160, 32, 240, 0.35);
+        }
+
+        .step.current .step-icon {
+            border-color: #a020f0;
+            color: #a020f0;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(160, 32, 240, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 12px rgba(160, 32, 240, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(160, 32, 240, 0);
+            }
+        }
+
+        .step-label {
+            margin-top: 12px;
+            font-size: 0.75em;
+            font-weight: 600;
+            color: #aaa;
+            text-align: center;
+        }
+
+        .step.completed .step-label,
+        .step.current .step-label {
+            color: #a020f0;
+        }
+
+        /* ORDER DETAILS GRID */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .detail-box {
+            background: #f9f5ff;
+            border-radius: 12px;
+            padding: 18px 20px;
+            border: 1px solid #ede0ff;
+        }
+
+        .detail-box .label-txt {
+            font-size: 0.78em;
+            color: #999;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .detail-box .label-txt i {
+            color: #a020f0;
+        }
+
+        .detail-box .value-txt {
+            font-size: 1em;
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* ORDER ITEMS - PRODUCT CARDS */
+        .items-section {
+            margin-top: 25px;
+        }
+
+        .items-section h4 {
+            font-size: 1.05em;
+            color: #333;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #e8d5ff;
+        }
+
+        .items-section h4 i {
+            color: #ff69b4;
+        }
+
+        /* Product Cards Grid */
+        .product-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, #fff, #fdf5ff);
+            border: 1.5px solid #ede0ff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(160, 32, 240, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(160, 32, 240, 0.18);
+            border-color: #c080ff;
+        }
+
+        .product-card-img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            display: block;
+            background: #f0e8ff;
+        }
+
+        .product-card-img-placeholder {
+            width: 100%;
+            height: 130px;
+            background: linear-gradient(135deg, #f0e8ff, #ffe4f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+        }
+
+        .product-card-body {
+            padding: 12px 14px;
+        }
+
+        .product-card-name {
+            font-size: 0.88em;
+            font-weight: 700;
+            color: #2d1b4e;
+            margin-bottom: 5px;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-card-category {
+            font-size: 0.68em;
+            background: #f0e8ff;
+            color: #a020f0;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .product-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 4px;
+        }
+
+        .product-card-price {
+            font-size: 1em;
+            font-weight: 700;
+            color: #a020f0;
+        }
+
+        .product-card-qty {
+            background: #ff69b4;
+            color: white;
+            font-size: 0.72em;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+        }
+
+        .product-card-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: linear-gradient(135deg, #a020f0, #ff69b4);
+            color: white;
+            font-size: 0.65em;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(160, 32, 240, 0.35);
+        }
+
+        /* No items fallback */
+        .no-items-msg {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 5px;
+            padding-top: 15px;
+            border-top: 2px dashed #e8d5ff;
+        }
+
+        .total-row .total-amount {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #a020f0;
+        }
+
+        /* CANCELLED STATE */
+        .cancelled-banner {
+            background: #fff0f0;
+            border: 2px solid #ffcccc;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            color: #c0392b;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* ERROR/NOT FOUND */
+        .error-box {
+            background: #fff0f0;
+            border: 1.5px solid #ffd5d5;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            color: #c0392b;
+            display: none;
+        }
+
+        .error-box i {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* My Orders Section */
+        .my-orders-section {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 40px;
+            box-shadow: 0 15px 40px rgba(160, 32, 240, 0.1);
+            border: 1px solid #f0e0ff;
+            margin-bottom: 35px;
+        }
+
+        .my-orders-section h3 {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .my-orders-section h3 i {
+            color: #ff69b4;
+        }
+
+        .order-pill {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            border-radius: 12px;
+            background: #f9f5ff;
+            margin-bottom: 10px;
+            border: 1px solid #ede0ff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .order-pill:hover {
+            background: #ede0ff;
+            transform: translateX(4px);
+        }
+
+        .order-pill .pill-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .order-pill .pill-id {
+            font-weight: 700;
+            color: #a020f0;
+            font-size: 0.95em;
+        }
+
+        .order-pill .pill-amount {
+            font-size: 0.85em;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        .pill-status {
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.75em;
+            font-weight: 700;
+        }
+
+        .pill-status.paid {
+            background: #e1fadc;
+            color: #27ae60;
+        }
+
+        .pill-status.delivered {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .pill-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .pill-status.cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .no-orders-msg {
+            text-align: center;
+            color: #aaa;
+            padding: 20px 0;
+            font-size: 0.95em;
+        }
+
+        /* ACTIONS */
+        .action-btns {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 12px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-home-action {
+            background: #f0e8ff;
+            color: #a020f0;
+        }
+
+        .btn-home-action:hover {
+            background: #a020f0;
+            color: white;
+        }
+
+        .btn-menu-action {
+            background: #ffe4f0;
+            color: #e05297;
+        }
+
+        .btn-menu-action:hover {
+            background: #ff69b4;
+            color: white;
+        }
+
+        .login-prompt {
+            text-align: center;
+            padding: 20px;
+            background: #fff9e6;
+            border-radius: 12px;
+            border: 1px solid #ffe0a0;
+            color: #856404;
+        }
+
+        .login-prompt a {
+            color: #a020f0;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">🎂 MORYA Cake Shop</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i></a></li>
+                    <li><a href="ViewCartServlet" class="active"><i class="fas fa-shopping-cart"></i></a></li>
+                    <li><span id="nav-user-area"><a href="login.html">Login</a></span></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <script>
+        function toggleDropdown(event) {
+            event.stopPropagation();
+            document.getElementById("myDropdown").classList.toggle("show");
+        }
+        window.onclick = function (event) {
+            if (!event.target.matches('.dropbtn') && !event.target.matches('.fa-ellipsis-v')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+    </script>
+
+    <div class="page-wrapper">
+
+        <div class="page-title">
+            <h1><i class="fas fa-map-marker-alt"></i> Track Your Order</h1>
+            <p>Enter your Order ID to see the live status of your delicious cake!</p>
+        </div>
+
+        <!-- SEARCH BOX -->
+        <div class="search-box">
+            <h3><i class="fas fa-search"></i> Search by Order ID</h3>
+            <div class="input-group">
+                <input type="number" id="orderIdInput" placeholder="Enter Order ID (e.g. 7)" min="1">
+                <button class="btn-track" onclick="trackOrder()">
+                    <i class="fas fa-search"></i> Track Now
+                </button>
+            </div>
+        </div>
+
+        <!-- MY ORDERS (from session - loaded via servlet) -->
+        <div class="my-orders-section" id="myOrdersSection">
+            <h3><i class="fas fa-history"></i> My Recent Orders</h3>
+            <div id="myOrdersList">
+                <div class="login-prompt">
+                    <i class="fas fa-lock"></i>
+                    Please <a href="login.html">Login</a> to view your order history.
+                </div>
+            </div>
+        </div>
+
+        <!-- ERROR BOX -->
+        <div class="error-box" id="errorBox">
+            <i class="fas fa-box-open"></i>
+            <p id="errorMsg">Order not found. Please check the Order ID and try again.</p>
+        </div>
+
+        <!-- ORDER CARD -->
+        <div class="order-card" id="orderCard">
+
+            <div class="order-header">
+                <div>
+                    <div class="order-id">Order <span id="cardOrderId">#7</span></div>
+                    <div class="order-date"><i class="fas fa-calendar-alt"></i> <span id="cardOrderDate"></span></div>
+                </div>
+                <div class="status-badge" id="cardStatusBadge">Paid</div>
+            </div>
+
+            <div class="order-body">
+
+                <!-- CANCELLED BANNER -->
+                <div class="cancelled-banner" id="cancelledBanner" style="display:none;">
+                    <i class="fas fa-times-circle"></i>
+                    This order has been cancelled.
+                </div>
+
+                <!-- PROGRESS TRACKER -->
+                <div class="tracker" id="progressTracker">
+                    <div class="tracker-progress" id="progressBar" style="width: 0%;"></div>
+
+                    <div class="step" id="step-ordered">
+                        <div class="step-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <div class="step-label">Ordered</div>
+                    </div>
+                    <div class="step" id="step-paid">
+                        <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+                        <div class="step-label">Payment Done</div>
+                    </div>
+                    <div class="step" id="step-preparing">
+                        <div class="step-icon"><i class="fas fa-birthday-cake"></i></div>
+                        <div class="step-label">Preparing</div>
+                    </div>
+                    <div class="step" id="step-delivered">
+                        <div class="step-icon"><i class="fas fa-truck"></i></div>
+                        <div class="step-label">Delivered</div>
+                    </div>
+                </div>
+
+                <!-- DETAILS GRID -->
+                <div class="details-grid">
+                    <div class="detail-box">
+                        <div class="label-txt"><i class="fas fa-user"></i> Customer Name</div>
+                        <div class="value-txt" id="cardName">-</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="label-txt"><i class="fas fa-phone"></i> Mobile</div>
+                        <div class="value-txt" id="cardPhone">-</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="label-txt"><i class="fas fa-map-marker-alt"></i> Delivery Address</div>
+                        <div class="value-txt" id="cardAddress">-</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="label-txt"><i class="fas fa-credit-card"></i> Payment Mode</div>
+                        <div class="value-txt" id="cardPayment">-</div>
+                    </div>
+                </div>
+
+                <!-- ORDER ITEMS - PRODUCT CARDS -->
+                <div class="items-section">
+                    <h4><i class="fas fa-birthday-cake"></i> Items Ordered</h4>
+                    <div class="product-cards-grid" id="itemsCardsGrid">
+                        <div class="no-items-msg">Loading items...</div>
+                    </div>
+                    <div class="total-row">
+                        <span class="total-amount">Total: ₹<span id="cardTotal">0</span></span>
+                    </div>
+                </div>
+
+                <!-- ACTION BUTTONS -->
+                <div class="action-btns">
+                    <a href="index.html" class="btn-action btn-home-action">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                    <a href="menu.html" class="btn-action btn-menu-action">
+                        <i class="fas fa-birthday-cake"></i> Order Again
+                    </a>
+                    <a id="cancelOrderBtn" href="#" class="btn-action"
+                        style="background: #fee2e2; color: #dc2626; display: none;" onclick="confirmCancel()">
+                        <i class="fas fa-times"></i> Cancel Order
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Load my orders from servlet on page load
+        window.onload = function () {
+            loadMyOrders();
+
+            // Auto-track if orderId is in URL
+            const params = new URLSearchParams(window.location.search);
+            const oid = params.get('orderId');
+            if (oid) {
+                document.getElementById('orderIdInput').value = oid;
+                trackOrder();
+            }
+        };
+
+        function loadMyOrders() {
+            fetch('OrderTrackerServlet?action=myOrders')
+                .then(r => r.json())
+                .then(data => {
+                    const list = document.getElementById('myOrdersList');
+                    if (data.error) {
+                        list.innerHTML = `<div class="login-prompt"><i class="fas fa-lock"></i> Please <a href="login.html">Login</a> to view your order history.</div>`;
+                        return;
+                    }
+                    if (!data.orders || data.orders.length === 0) {
+                        list.innerHTML = `<div class="no-orders-msg"><i class="fas fa-box-open"></i> No orders yet. <a href="menu.html" style="color:#a020f0;font-weight:600;">Order now!</a></div>`;
+                        return;
+                    }
+                    let html = '';
+                    data.orders.forEach(o => {
+                        const statusClass = o.status.toLowerCase();
+                        html += `
+                            <div class="order-pill" onclick="loadOrder(${o.id})">
+                                <div class="pill-left">
+                                    <span class="pill-id">Order #${o.id}</span>
+                                    <span class="pill-amount">₹${o.total_amount} &bull; ${o.order_date}</span>
+                                </div>
+                                <span class="pill-status ${statusClass}">${o.status}</span>
+                            </div>`;
+                    });
+                    list.innerHTML = html;
+                })
+                .catch(() => {
+                    document.getElementById('myOrdersList').innerHTML =
+                        `<div class="login-prompt"><i class="fas fa-lock"></i> Please <a href="login.html">Login</a> to view your order history.</div>`;
+                });
+        }
+
+        function loadOrder(id) {
+            document.getElementById('orderIdInput').value = id;
+            trackOrder();
+            document.getElementById('orderCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function trackOrder() {
+            const orderId = document.getElementById('orderIdInput').value.trim();
+            if (!orderId) {
+                Swal.fire({
+                    icon: 'info',
+                    text: 'Please enter an Order ID!',
+                    confirmButtonColor: '#a020f0',
+                    width: '320px',
+                    padding: '1.25rem'
+                });
+                return;
+            }
+
+            document.getElementById('orderCard').style.display = 'none';
+            document.getElementById('errorBox').style.display = 'none';
+
+            fetch(`OrderTrackerServlet?action=track&orderId=${orderId}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data.error) {
+                        document.getElementById('errorMsg').textContent = data.error;
+                        document.getElementById('errorBox').style.display = 'block';
+                        return;
+                    }
+                    renderOrderCard(data);
+                })
+                .catch(() => {
+                    document.getElementById('errorMsg').textContent = 'Server error. Please try again.';
+                    document.getElementById('errorBox').style.display = 'block';
+                });
+        }
+
+        function renderOrderCard(data) {
+            // Basic info
+            document.getElementById('cardOrderId').textContent = '#' + data.id;
+            document.getElementById('cardOrderDate').textContent = data.order_date;
+            document.getElementById('cardStatusBadge').textContent = data.status;
+            document.getElementById('cardName').textContent = data.customer_name || 'N/A';
+            document.getElementById('cardPhone').textContent = data.phone || 'N/A';
+            document.getElementById('cardAddress').textContent = data.address || 'N/A';
+            document.getElementById('cardPayment').textContent = (data.payment_mode || 'N/A') + (data.txn_id ? ' (TXN: ' + data.txn_id + ')' : '');
+            document.getElementById('cardTotal').textContent = data.total_amount;
+
+            // Items - Product Cards render karney
+            const grid = document.getElementById('itemsCardsGrid');
+            if (data.items && data.items.length > 0) {
+                grid.innerHTML = data.items.map(item => {
+                    const imgUrl = item.img_url && item.img_url.trim() !== ''
+                        ? item.img_url
+                        : null;
+
+                    const imgHtml = imgUrl
+                        ? `<img class="product-card-img" src="${imgUrl}" alt="${item.product_name}"
+                             onerror="this.parentNode.innerHTML='<div class=\\'product-card-img-placeholder\\'>🎂</div>'">`
+                        : `<div class="product-card-img-placeholder">🎂</div>`;
+
+                    const categoryHtml = item.category
+                        ? `<span class="product-card-category">${item.category}</span>`
+                        : '';
+
+                    const weightHtml = item.weight
+                        ? `<div style="font-size: 0.75em; color: #888; font-weight: 500; margin-bottom: 5px;">
+                             <i class="fas fa-balance-scale" style="font-size: 0.85em; margin-right: 4px;"></i> Weight: ${item.weight}
+                           </div>`
+                        : '';
+
+                    return `
+                        <div class="product-card">
+                            <span class="product-card-badge">x${item.quantity}</span>
+                            ${imgHtml}
+                            <div class="product-card-body">
+                                <div class="product-card-name" title="${item.product_name}">${item.product_name}</div>
+                                ${categoryHtml}
+                                ${weightHtml}
+                                <div class="product-card-footer">
+                                    <span class="product-card-price">₹${item.price}</span>
+                                    <span class="product-card-qty">Qty: ${item.quantity}</span>
+                                </div>
+                            </div>
+                        </div>`;
+                }).join('');
+            } else {
+                grid.innerHTML = `<div class="no-items-msg"><i class="fas fa-box-open"></i><br>No item details available</div>`;
+            }
+
+
+            // Status tracker
+            const status = data.status.toLowerCase();
+            const isCancelled = status === 'cancelled';
+
+            document.getElementById('cancelledBanner').style.display = isCancelled ? 'flex' : 'none';
+            document.getElementById('progressTracker').style.opacity = isCancelled ? '0.4' : '1';
+
+            // Step logic
+            const steps = ['step-ordered', 'step-paid', 'step-preparing', 'step-delivered'];
+            steps.forEach(s => {
+                document.getElementById(s).className = 'step';
+            });
+
+            let progressPct = 0;
+            if (status === 'pending') {
+                setStep('step-ordered', 'current'); progressPct = 0;
+            } else if (status === 'paid') {
+                setStep('step-ordered', 'completed');
+                setStep('step-paid', 'current'); progressPct = 33;
+            } else if (status === 'preparing') {
+                setStep('step-ordered', 'completed');
+                setStep('step-paid', 'completed');
+                setStep('step-preparing', 'current'); progressPct = 66;
+            } else if (status === 'delivered') {
+                steps.forEach(s => setStep(s, 'completed')); progressPct = 100;
+            } else if (status === 'cancelled') {
+                setStep('step-ordered', 'completed'); progressPct = 0;
+            }
+
+            setTimeout(() => {
+                document.getElementById('progressBar').style.width = (progressPct * 0.8) + '%';
+            }, 200);
+
+            document.getElementById('orderCard').style.display = 'block';
+
+            // Show/Hide Cancel Button
+            const cancelBtn = document.getElementById('cancelOrderBtn');
+            if (status === 'pending' || status === 'paid') {
+                cancelBtn.style.display = 'inline-flex';
+                cancelBtn.onclick = function (e) {
+                    e.preventDefault();
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: "Do you really want to cancel this order?",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#a020f0',
+                        cancelButtonColor: '#ff69b4',
+                        confirmButtonText: 'Yes, cancel it!',
+                        width: '320px',
+                        padding: '1.25rem'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = 'CancelOrderServlet?orderId=' + data.id;
+                        }
+                    });
+                };
+            } else {
+                cancelBtn.style.display = 'none';
+            }
+        }
+
+        function setStep(id, cls) {
+            document.getElementById(id).classList.add(cls);
+        }
+    </script>
+
+</body>
+
+<script>
+    fetch('SessionServlet').then(r => r.json()).then(d => {
+        const el = document.getElementById('nav-user-area');
+        if (!el) return;
+        if (d.loggedIn) {
+            el.parentElement.style.display = "flex";
+            el.parentElement.style.alignItems = "center";
+            el.innerHTML = `<span style="color:#a020f0;font-weight:600;white-space:nowrap;margin-right:15px;">Hi, ${d.username}! 👋</span>
+        <a href="LogoutServlet" style="color:#e74c3c;font-weight:600;text-decoration:none;display:inline-block;padding:5px 12px;border:2px solid #e74c3c;border-radius:20px;transition:0.3s;font-size:0.9em;line-height:1;" onmouseover="this.style.backgroundColor='#e74c3c';this.style.color='white'" onmouseout="this.style.backgroundColor='transparent';this.style.color='#e74c3c'">Logout</a>`;
+        }
+    }).catch(() => { });
+</script>
+
+</html>

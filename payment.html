@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Morya Cake Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1f9 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Decorative Background Circles */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(160, 32, 240, 0.05);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 105, 180, 0.05);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+            z-index: -1;
+        }
+
+        .payment-card {
+            max-width: 480px;
+            width: 100%;
+            background: white;
+            padding: 0;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border-top: 8px solid #a020f0;
+        }
+
+        .payment-header {
+            padding: 30px;
+            background: #fff;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .payment-header h2 {
+            color: #a020f0;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .amount-section {
+            background: #fdf0ff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .amount-tag {
+            color: #ff69b4;
+            font-weight: 800;
+            font-size: 2.22rem;
+            margin: 0;
+        }
+
+        .payment-tabs {
+            display: flex;
+            background: #f8f9fa;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #888;
+            font-size: 0.95em;
+            transition: 0.3s;
+            border-bottom: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tab-btn.active {
+            color: #a020f0;
+            border-bottom-color: #a020f0;
+            background: #fff;
+        }
+
+        .tab-content {
+            padding: 30px;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .qr-section {
+            text-align: center;
+        }
+
+        .qr-img {
+            width: 220px;
+            height: 220px;
+            border: 2px solid #f0f0f0;
+            padding: 10px;
+            border-radius: 15px;
+            margin: 15px auto;
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1.5px solid #eee;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 15px;
+            transition: 0.3s;
+            background: #fbfbfb;
+        }
+
+        input:focus {
+            border-color: #a020f0;
+            background: #fff;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(160, 32, 240, 0.1);
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-pay {
+            background: linear-gradient(to right, #a020f0, #ff69b4);
+            color: white;
+            padding: 16px;
+            width: 100%;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px rgba(160, 32, 240, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(160, 32, 240, 0.4);
+        }
+
+        /* PROCESSING OVERLAY */
+        #processingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+        }
+
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #a020f0;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 25px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .proc-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .proc-sub {
+            color: #888;
+            font-size: 0.95em;
+        }
+
+        .card-preview {
+            background: linear-gradient(135deg, #2c3e50, #000);
+            height: 180px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            padding: 25px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-preview::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="processingOverlay">
+        <div class="spinner"></div>
+        <div class="proc-text">Processing Payment...</div>
+        <div class="proc-sub">Safely connecting to secure banking server</div>
+    </div>
+
+    <div class="payment-card">
+        <div class="payment-header">
+            <p
+                style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.7em; color: #888; font-weight: 700; margin-bottom: 5px;">
+                Secure Checkout</p>
+            <h2>Morya Cake Shop</h2>
+        </div>
+
+        <div class="amount-section">
+            <p style="font-size: 0.85em; color: #666; margin-bottom: 5px;">Total Amount Payable</p>
+            <div class="amount-tag">
+                &#8377; <span id="displayAmt">0.0</span>
+            </div>
+        </div>
+
+        <!-- CARD ONLY PAYMENT CONTENT -->
+        <div id="cardTab" class="tab-content active">
+            <div class="card-preview">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <i class="fas fa-microchip" style="font-size: 2em; color: #f1c40f;"></i>
+                    <i class="fab fa-visa" style="font-size: 2.5em; opacity: 0.8;"></i>
+                </div>
+                <div style="font-size: 1.25em; letter-spacing: 3px; font-family: monospace;" id="prevNum">#### #### ####
+                    ####</div>
+                <div
+                    style="display: flex; justify-content: space-between; font-size: 0.8em; text-transform: uppercase;">
+                    <div>
+                        <div style="opacity: 0.5; font-size: 0.7em;">Card Holder</div>
+                        <div id="prevName">YOUR NAME</div>
+                    </div>
+                    <div>
+                        <div style="opacity: 0.5; font-size: 0.7em;">Expires</div>
+                        <div id="prevExp">MM/YY</div>
+                    </div>
+                </div>
+            </div>
+
+            <form onsubmit="handlePayment(event)">
+                <div class="input-group">
+                    <label>Card Number</label>
+                    <input type="text" id="cardNum" placeholder="#### #### #### ####" maxlength="19" required
+                        oninput="formatCard(this)">
+                </div>
+                <div class="input-group">
+                    <label>Card Holder Name</label>
+                    <input type="text" id="cardName" placeholder="Full Name" required
+                        oninput="updatePrev('prevName', this.value)">
+                </div>
+                <div class="row">
+                    <div class="input-group" style="flex: 1;">
+                        <label>Expiry (MM/YY)</label>
+                        <input type="text" id="cardExp" placeholder="MM/YY" maxlength="5" required
+                            oninput="formatExp(this)">
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>CVV</label>
+                        <input type="password" id="cardCvv" placeholder="***" maxlength="3" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-pay">Secure Pay Now</button>
+            </form>
+        </div>
+
+        <p style="text-align: center; font-size: 0.7em; color: #999; margin: 20px 0;">
+            <i class="fas fa-lock"></i> 256-bit SSL Secure Payment
+        </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById('displayAmt').innerText = params.get('total') || "0.0";
+
+        function switchTab(type) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            event.currentTarget.classList.add('active');
+            document.getElementById(type + 'Tab').classList.add('active');
+        }
+
+        function formatCard(el) {
+            let val = el.value.replace(/\D/g, '');
+            let formatted = val.match(/.{1,4}/g)?.join(' ') || '';
+            el.value = formatted;
+            document.getElementById('prevNum').innerText = formatted || '#### #### #### ####';
+        }
+
+        function formatExp(el) {
+            let val = el.value.replace(/\D/g, '');
+            if (val.length > 2) val = val.substring(0, 2) + '/' + val.substring(2);
+            el.value = val;
+            document.getElementById('prevExp').innerText = val || 'MM/YY';
+        }
+
+        function updatePrev(id, val) {
+            document.getElementById(id).innerText = val.toUpperCase() || 'YOUR NAME';
+        }
+
+        function handlePayment(e) {
+            e.preventDefault();
+            
+            const cardNum = document.getElementById('cardNum').value.replace(/\s/g, '');
+            const cardExp = document.getElementById('cardExp').value;
+            const cardCvv = document.getElementById('cardCvv').value;
+
+            // 1. Validate Card Number (16 digits)
+            if (cardNum.length !== 16) {
+                Swal.fire({ icon: 'error', title: 'Invalid Card', text: 'Please enter a valid 16-digit card number.' });
+                return;
+            }
+
+            // 2. Validate Expiry Date (MM/YY)
+            if (!/^\d{2}\/\d{2}$/.test(cardExp)) {
+                Swal.fire({ icon: 'error', title: 'Invalid Expiry', text: 'Please enter expiry in MM/YY format.' });
+                return;
+            }
+
+            const month = parseInt(cardExp.split('/')[0]);
+            const year = parseInt(cardExp.split('/')[1]);
+            const now = new Date();
+            const currentYear = now.getFullYear() % 100;
+            const currentMonth = now.getMonth() + 1;
+
+            if (month < 1 || month > 12) {
+                Swal.fire({ icon: 'error', title: 'Invalid Month', text: 'Expiry month must be between 01 and 12.' });
+                return;
+            }
+
+            if (year < currentYear || (year === currentYear && month < currentMonth)) {
+                Swal.fire({ icon: 'error', title: 'Expired', text: 'This card has already expired.' });
+                return;
+            }
+
+            // 3. Validate CVV (3 digits)
+            if (cardCvv.length !== 3) {
+                Swal.fire({ icon: 'error', title: 'Invalid CVV', text: 'CVV must be 3 digits.' });
+                return;
+            }
+
+            document.getElementById('processingOverlay').style.display = 'flex';
+
+            // Simulating payment delay
+            setTimeout(() => {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = 'ConfirmPaymentServlet';
+
+                const data = {
+                    customerName: sessionStorage.getItem('checkoutName'),
+                    mobile: sessionStorage.getItem('checkoutMobile'),
+                    address: sessionStorage.getItem('checkoutAddress'),
+                    locationUrl: sessionStorage.getItem('checkoutLocation'),
+                    transactionId: "TXN" + Math.floor(Math.random() * 1000000),
+                    payMethod: "Online"
+                };
+
+                for (const key in data) {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = key;
+                    input.value = data[key] || "";
+                    form.appendChild(input);
+                }
+
+                document.body.appendChild(form);
+                form.submit();
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>

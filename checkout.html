@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Morya Cake Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1f9 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Background Circle */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            z-index: -1;
+        }
+
+        .checkout-box {
+            max-width: 450px;
+            width: 100%;
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border-top: 8px solid #ff69b4;
+            /* Pink border top */
+        }
+
+        h2 {
+            color: #a020f0;
+            margin-top: 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .amount-display {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff69b4;
+            margin: 20px 0;
+            text-align: center;
+            background: #fff0f6;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .payment-options {
+            margin-top: 20px;
+            text-align: left;
+            border: 1px solid #eee;
+            padding: 18px;
+            border-radius: 12px;
+            background: #fafafa;
+        }
+
+        .payment-options p {
+            margin: 0 0 12px 0;
+            font-weight: 600;
+            color: #444;
+            font-size: 15px;
+        }
+
+        /* Radio Buttons Layout Fix */
+        .radio-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .radio-label input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #a020f0;
+            /* Purple color for radio dots */
+        }
+
+        .btn-confirm {
+            background: #27ae60;
+            color: white;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.2);
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="checkout-box">
+        <h2>Delivery Details</h2>
+
+        <div class="amount-display">
+            Total: &#8377; <span id="amt">0.0</span>
+        </div>
+
+        <form id="orderForm" action="ConfirmPaymentServlet" method="post">
+            <input type="text" name="customerName" placeholder="Full Name" required>
+            <input type="text" name="mobile" placeholder="Mobile Number" required>
+            <textarea name="address" rows="3" placeholder="Address (Building, Area, Pincode)" required></textarea>
+
+            <div style="margin-bottom: 15px;">
+                <div style="display: flex; gap: 10px; margin-bottom: 5px;">
+                    <input type="text" name="locationUrl" id="locationUrl"
+                        placeholder="Google Maps Location Link (Optional)" style="margin: 0; flex: 1;">
+                    <button type="button" onclick="getLocation()"
+                        style="background: #a020f0; color: white; border: none; border-radius: 10px; padding: 0 15px; cursor: pointer; font-size: 14px; white-space: nowrap;">
+                        <i class="fas fa-map-marker-alt"></i> Get GPS
+                    </button>
+                </div>
+                <small style="color: #888; font-size: 0.8em;">Easier for our delivery partner to find you!</small>
+            </div>
+
+            <div class="payment-options">
+                <p>Payment Method:</p>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="payMethod" value="COD" checked> Cash on Delivery
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="payMethod" value="Online"> Online Payment (Card)
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-confirm" id="mainBtn">Place Order (COD)</button>
+        </form>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const total = urlParams.get('total') || "0.0";
+        document.getElementById('amt').innerText = total;
+
+        const form = document.getElementById('orderForm');
+
+        form.onsubmit = function (e) {
+            const selectedMethod = document.querySelector('input[name="payMethod"]:checked').value;
+            if (selectedMethod === 'Online') {
+                e.preventDefault();
+                // Save form data to sessionStorage for after card payment
+                sessionStorage.setItem('checkoutName', form.customerName.value);
+                sessionStorage.setItem('checkoutMobile', form.mobile.value);
+                sessionStorage.setItem('checkoutAddress', form.address.value);
+                sessionStorage.setItem('checkoutLocation', form.locationUrl.value);
+                window.location.href = "payment.html?total=" + total;
+            }
+            // COD: form submits directly to ConfirmPaymentServlet
+        };
+
+        function getLocation() {
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const url = `https://www.google.com/maps?q=${position.coords.latitude},${position.coords.longitude}`;
+                        document.getElementById('locationUrl').value = url;
+                        btn.innerHTML = '<i class="fas fa-check"></i>';
+                        btn.style.background = "#27ae60";
+                        setTimeout(() => {
+                            btn.innerHTML = originalText;
+                            btn.style.background = "#a020f0";
+                            btn.disabled = false;
+                        }, 2000);
+                    },
+                    (error) => {
+                        Swal.fire({
+                            icon: 'error',
+                            text: "Error getting location: " + error.message,
+                            confirmButtonColor: '#a020f0',
+                            width: '320px',
+                            padding: '1.25rem'
+                        });
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    }
+                );
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    text: "Geolocation is not supported by this browser.",
+                    confirmButtonColor: '#a020f0',
+                    width: '320px',
+                    padding: '1.25rem'
+                });
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        document.querySelectorAll('input[name="payMethod"]').forEach(radio => {
+            radio.addEventListener('change', function () {
+                const btn = document.getElementById('mainBtn');
+                if (this.value === 'Online') {
+                    btn.innerText = "Proceed to Pay Online";
+                    btn.style.background = "#a020f0";
+                } else {
+                    btn.innerText = "Place Order (COD)";
+                    btn.style.background = "#27ae60";
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

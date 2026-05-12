@@ -1,0 +1,364 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 9 Jan 2026, 7:55:46 pm
+    Author     : RAJLAXMI
+*/
+/* Global Reset and Typography */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Utility for spacing before content starts */
+.main-content {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.main-content h2 {
+    color: #a020f0;
+    /* Purple accent */
+    margin-bottom: 15px;
+}
+
+/* --- Header and Navigation (Existing Code) --- */
+header {
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 20px;
+    /* Reduced from 10px to 5px */
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #333;
+}
+
+.logo span {
+    color: #a020f0;
+    font-weight: 700;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    /* Vertically center all menu items */
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #444;
+    padding: 6px 15px;
+    /* Reduced from 8px to 6px */
+    font-size: 0.95em;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: #a020f0;
+    font-weight: 600;
+}
+
+nav ul li a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 15px;
+    right: 15px;
+    height: 2px;
+    background: #a020f0;
+    border-radius: 2px;
+}
+
+nav ul li a {
+    position: relative;
+}
+
+/* --- Professional Dropdown Menu --- */
+.dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-left: 5px;
+}
+
+.dropbtn {
+    cursor: pointer;
+    font-size: 1.1em;
+    padding: 10px;
+    color: #666;
+    border-radius: 50%;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dropbtn:hover {
+    background-color: #f8f0ff;
+    color: #a020f0;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 15px);
+    background: #ffffff;
+    min-width: 200px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    z-index: 1001;
+    border-radius: 12px;
+    padding: 8px 0;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Arrow tooltips style */
+.dropdown-content::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: 14px;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    transform: rotate(45deg);
+    border-left: 1px solid rgba(0, 0, 0, 0.05);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dropdown-content.show {
+    display: block;
+    animation: dropdownPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes dropdownPop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.dropdown-content a {
+    color: #444 !important;
+    padding: 12px 20px !important;
+    text-decoration: none;
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+    font-size: 0.9em;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dropdown-content a i {
+    width: 20px;
+    text-align: center;
+    color: #a020f0;
+    font-size: 1.1em;
+}
+
+.dropdown-content a:hover {
+    background-color: #fcf4ff !important;
+    color: #a020f0 !important;
+    padding-left: 25px !important;
+}
+
+/* --- Hero Section (Existing Code) --- */
+.hero-section {
+    background: url("Img/slide.jpg") center center / cover no-repeat;
+    height: 100vh;
+    padding-top: 60px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    color: white;
+    padding: 20px;
+    max-width: 800px;
+}
+
+.hero-content h1 {
+    font-size: 4.5em;
+    margin: 0;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1.3em;
+    margin: 10px 0 30px;
+    font-weight: 400;
+}
+
+.cta-button {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #a020f0;
+    color: white;
+    padding: 12px 35px;
+    border-radius: 5px;
+    font-size: 1.2em;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cta-button:hover {
+    background-color: #ff69b4;
+}
+
+/* --- Footer Styles (NEW CODE) --- */
+footer {
+    background-color: #333;
+    /* Dark gray background */
+    color: #f4f4f4;
+    /* Light text color */
+    padding: 40px 0 0;
+    font-size: 0.9em;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #555;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-col h4 {
+    font-size: 1.2em;
+    color: #ff69b4;
+    /* Pink heading */
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.footer-col p,
+.footer-col ul {
+    margin: 5px 0;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li a {
+    color: #ccc;
+    text-decoration: none;
+    line-height: 2;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #a020f0;
+    /* Purple hover */
+}
+
+/* Social Media Icons */
+.social-links a {
+    color: white;
+    margin-right: 15px;
+    font-size: 1.2em;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #ff69b4;
+    /* Pink hover for icons */
+}
+
+/* Bottom Copyright Bar */
+.footer-bottom {
+    text-align: center;
+    padding: 15px 0;
+    background-color: #222;
+    /* Slightly darker bottom bar */
+    margin-top: 1px;
+}
+
+/* --- Responsiveness (Mobile adjustments) --- */
+@media (max-width: 768px) {
+    /* ... (existing mobile styles for header) ... */
+
+    .footer-grid {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-col {
+        margin-bottom: 20px;
+        min-width: 90%;
+    }
+
+    .social-links {
+        margin-top: 15px;
+    }
+}

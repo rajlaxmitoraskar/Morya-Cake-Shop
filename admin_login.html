@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Morya Cake Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* --- नवीन बॅकग्राउंड डिझाइन (Gradient) --- */
+            background: linear-gradient(135deg, #e4edfd 0%, #fcfcfc 50%, #f3e5f5 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* बॅकग्राउंडला येणारे हलके गोल आकार (Decorative Circles) */
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(50px);
+        }
+
+        body::before {
+            width: 300px;
+            height: 300px;
+            background: rgba(160, 32, 240, 0.1);
+            top: -50px;
+            left: -50px;
+        }
+
+        body::after {
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 105, 180, 0.1);
+            bottom: -100px;
+            right: -50px;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.9);
+            /* थोडं पारदर्शक (Glass effect) */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 380px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            /* ग्लास मॉर्फिझम इफेक्ट */
+        }
+
+        .logo {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .logo span {
+            color: #a020f0;
+        }
+
+        h2 {
+            color: #444;
+            margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 1.6em;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a020f0;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 1em;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+            background: #fdfdfd;
+        }
+
+        input[type="password"]:focus {
+            border-color: #a020f0;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(160, 32, 240, 0.15);
+        }
+
+        .btn-login {
+            background: linear-gradient(to right, #a020f0, #ff69b4);
+            /* Gradient Button */
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(160, 32, 240, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(160, 32, 240, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #666;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #a020f0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <div class="logo"><span>M O R Y A</span> Cake Shop</div>
+        <h2>Admin Login</h2>
+
+        <form action="AdminLoginServlet" method="post">
+            <div class="input-group">
+                <i class="fas fa-shield-alt"></i>
+                <input type="password" name="adminPass" placeholder="Admin Password" required>
+            </div>
+
+            <button type="submit" class="btn-login">
+                Login <i class="fas fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <a href="index.html" class="back-link">
+            Back to Home Page
+        </a>
+    </div>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error') === 'wrong_pass') {
+        Swal.fire({
+            icon: 'error',
+            title: 'Login Failed',
+            text: 'Incorrect Admin Password!',
+            confirmButtonColor: '#a020f0',
+            width: '320px',
+            padding: '1.25rem'
+        });
+    }
+</script>
+
+</html>

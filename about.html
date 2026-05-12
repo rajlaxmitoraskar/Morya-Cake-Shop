@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morya Cake Shop - Our Story</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Specific style for the active page link */
+        a[href="about.html"] {
+            color: #a020f0;
+        }
+
+        /* --- About Hero Section --- */
+        .about-hero {
+            padding: 70px 20px 20px;
+            /* Space for fixed header */
+            background-color: #ffffff;
+            text-align: center;
+            border-bottom: 3px solid #020202;
+            /* Pink accent */
+        }
+
+        .about-hero h2 {
+            font-size: 3em;
+            color: #a020f0;
+            margin-bottom: 10px;
+        }
+
+        .about-hero p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        /* --- About Content Sections --- */
+        .about-section {
+            padding: 60px 0;
+        }
+
+        .about-section h3 {
+            text-align: center;
+            font-size: 2.2em;
+            color: #a020f0;
+            margin-bottom: 40px;
+        }
+
+        .content-block {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .content-block:nth-child(even) {
+            flex-direction: row-reverse;
+            /* Alternate image/text direction */
+        }
+
+        .content-text {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .content-image {
+            flex: 1;
+            min-width: 300px;
+            /* Placeholder styling */
+            height: 250px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-style: italic;
+            color: #aaa;
+        }
+
+        .content-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-text h4 {
+            font-size: 1.8em;
+            color: #ff69b4;
+            /* Pink heading */
+            margin-top: 0;
+        }
+
+        .content-text ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .content-text ul li {
+            margin-bottom: 8px;
+        }
+
+        /* --- Team Section --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .team-member {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .team-member img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #a020f0;
+        }
+
+        .team-member h5 {
+            margin: 0;
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .team-member p {
+            color: #666;
+            font-style: italic;
+        }
+
+
+        /* --- Footer Styles --- */
+        footer {
+            background-color: #333;
+            color: #f4f4f4;
+            padding: 40px 0 0;
+            font-size: 0.9em;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #555;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2em;
+            color: #ff69b4;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #a020f0;
+        }
+
+        .social-links a {
+            color: white;
+            margin-right: 15px;
+            font-size: 1.2em;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ff69b4;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 15px 0;
+            background-color: #222;
+            margin-top: 1px;
+        }
+
+        /* --- Responsiveness --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 10px 20px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .about-hero {
+                padding-top: 100px;
+                margin-top: 0;
+            }
+
+            .about-hero h2 {
+                font-size: 2.5em;
+            }
+
+            .content-block {
+                flex-direction: column;
+                /* Stack image and text vertically */
+                text-align: center;
+            }
+
+            .content-block:nth-child(even) {
+                flex-direction: column;
+                /* Ensure all blocks stack */
+            }
+
+            .footer-grid {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer-col {
+                margin-bottom: 20px;
+                min-width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <span>M O R Y A</span> Cake Shop
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i></a></li>
+                    <li><a href="ViewCartServlet"><i class="fas fa-shopping-cart"></i></a></li>
+                    <li class="desktop-only"><span id="nav-user-area"><a href="login.html">Login</a></span></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <script>
+        fetch('SessionServlet').then(r => r.json()).then(d => {
+            const el = document.getElementById('nav-user-area');
+            if (!el) return;
+            if (d.loggedIn) {
+                el.parentElement.style.display = "flex";
+                el.parentElement.style.alignItems = "center";
+                el.parentElement.style.gap = "15px";
+                el.innerHTML = `
+                    <span style="color:#a020f0;font-weight:600;font-size:0.9em;">Hi, ${d.username}! 👋</span>
+                    <a href="MyOrdersServlet" style="text-decoration:none; color:#333; font-weight:600; font-size:0.9em; border-bottom:2px solid #ff69b4;">My Orders</a>
+                    <a href="LogoutServlet" style="color:#e74c3c;font-weight:600;text-decoration:none;padding:5px 12px;border:2px solid #e74c3c;border-radius:20px;transition:0.3s;font-size:0.85em;" onmouseover="this.style.backgroundColor='#e74c3c';this.style.color='white'" onmouseout="this.style.backgroundColor='transparent';this.style.color='#e74c3c'">Logout</a>`;
+            }
+        }).catch(() => { });
+    </script>
+
+    <section class="about-hero">
+        <div class="container">
+            <h2>Our Sweet Story</h2>
+            <p>More than just a bakery—we are purveyors of joy and creators of edible memories.</p>
+        </div>
+    </section>
+
+    <main class="about-sections">
+        <div class="container">
+
+            <section class="about-section">
+                <h3>The Morya Legacy: Baking Since 2010</h3><br>
+
+                <div class="content-block">
+                    <div class="content-text">
+                        <h4>A Pinch of Passion, A Dash of Tradition</h4>
+                        <p>Morya Cake Shop was founded in <b>2010</b> by <b>Mrs. Maya Morya</b>, who turned a
+                            lifelong passion for traditional Indian sweets and classic French baking into a celebrated
+                            local bakery. Starting from a small home kitchen, our commitment has always been to use the
+                            <b>freshest, highest-quality ingredients</b> to bring joy to every celebration.
+                        </p>
+                        <p>We believe that a great cake is an experience, not just a dessert. It's the centerpiece of
+                            every happy moment.</p>
+                    </div>
+                    <div class="content-image">
+                        <img src="Img/Oven.jpg" alt="oven" loading="lazy">
+
+
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <div class="content-text">
+                        <h4>Our Philosophy: Quality and Creativity</h4>
+                        <p>Our philosophy is simple: <b>Handcrafted Excellence</b>. While we honor time-tested recipes,
+                            we constantly innovate, offering unique flavors and modern designs. From our signature
+                            <b>Pista Rose Delight</b> to bespoke wedding cakes, every creation is a work of art, baked
+                            with genuine love and care.
+                        </p>
+                        <ul>
+                            <li><i class="fas fa-check-circle" style="color: #a020f0;"></i> Locally sourced, fresh
+                                ingredients.</li>
+                            <li><i class="fas fa-check-circle" style="color: #a020f0;"></i> Zero preservatives,
+                                guaranteed.</li>
+                            <li><i class="fas fa-check-circle" style="color: #a020f0;"></i> Sustainable and ethical
+                                baking practices.</li>
+                        </ul>
+                    </div>
+                    <div class="content-image">
+                        <img src="Img/baking-powder.jpg" alt="baking-powder" loading="lazy">
+
+                    </div>
+                </div>
+            </section>
+
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Morya Cake Shop</h4>
+                <p>Taste the Sweetness of Tradition.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="menu.html">Full Menu</a></li>
+
+                    <li><a href="about.html">Our Story</a></li>
+
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Cake Lane, Sweet City, India</p>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> order@moryacake.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Morya Cake Shop. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+
+</html>

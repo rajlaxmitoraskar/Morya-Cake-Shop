@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morya Cake Shop - Baking Life Sweeter</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <span>M O R Y A</span> Cake Shop
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i></a></li>
+                    <li><a href="ViewCartServlet"><i class="fas fa-shopping-cart"></i></a></li>
+                    <li class="desktop-only"><span id="nav-user-area"><a href="login.html">Login</a></span></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Baking Life Sweeter</h1>
+            <p>Handcrafted cakes made with love and the finest ingredients.</p>
+            <a href="menu.html" class="cta-button">View Menu</a>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Morya Cake Shop</h4>
+                <p>Taste the Sweetness of Tradition.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li><a href="menu.html" style="text-decoration: none; color: white;">Full Menu</a></li>
+                    <li><a href="about.html" style="text-decoration: none; color: white;">Our Story</a></li>
+                    <li><a href="admin_login.html"
+                            style="text-decoration: none; color: #ff69b4; font-weight: bold;">Admin Login</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Cake Lane, Sweet City, India</p>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> order@moryacake.com</p>
+
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Morya Cake Shop. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+<script>
+    fetch('SessionServlet').then(r => r.json()).then(d => {
+        const el = document.getElementById('nav-user-area');
+        if (!el) return;
+        if (d.loggedIn) {
+            el.parentElement.style.display = "flex";
+            el.parentElement.style.alignItems = "center";
+            el.parentElement.style.gap = "15px";
+            el.innerHTML = `
+                <span style="color:#a020f0;font-weight:600;font-size:0.9em;">Hi, ${d.username}! 👋</span>
+                <a href="MyOrdersServlet" style="text-decoration:none; color:#333; font-weight:600; font-size:0.9em; border-bottom:2px solid #ff69b4;">My Orders</a>
+                <a href="LogoutServlet" style="color:#e74c3c;font-weight:600;text-decoration:none;padding:5px 12px;border:2px solid #e74c3c;border-radius:20px;transition:0.3s;font-size:0.85em;" onmouseover="this.style.backgroundColor='#e74c3c';this.style.color='white'" onmouseout="this.style.backgroundColor='transparent';this.style.color='#e74c3c'">Logout</a>`;
+        }
+    }).catch(() => { });
+</script>
+
+</html>

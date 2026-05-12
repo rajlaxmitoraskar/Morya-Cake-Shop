@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morya Cake Shop - Our Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: #fcfcfc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .logo span {
+            color: #a020f0;
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #a020f0;
+        }
+
+        .menu-hero {
+            padding: 70px 20px 20px;
+            background-color: #e4edfd;
+            text-align: center;
+        }
+
+        .menu-hero h2 {
+            font-size: 3em;
+            color: #a020f0;
+            margin-bottom: 10px;
+        }
+
+        .menu-sections {
+            padding: 60px 0;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #a020f0;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        .category-header i {
+            font-size: 1.8em;
+            color: #a020f0;
+            margin-right: 15px;
+        }
+
+        .cake-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .cake-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(160, 32, 240, 0.05);
+            border: 1px solid #f0f0f0;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cake-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(160, 32, 240, 0.15);
+        }
+
+        .cake-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .cake-info {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .price {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #a020f0;
+            margin: 10px 0;
+        }
+
+        .btn-add {
+            width: 100%;
+            background: #a020f0;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #8e1edb;
+        }
+
+        .weight-selector {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0 15px;
+        }
+
+        .weight-option {
+            flex: 1;
+        }
+
+        .weight-option input {
+            display: none;
+        }
+
+        .weight-option label {
+            display: block;
+            text-align: center;
+            padding: 8px;
+            background: #f8f8f8;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .weight-option input:checked+label {
+            background: #f3e8ff;
+            border-color: #a020f0;
+            color: #a020f0;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hidden-item {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><span>M O R Y A</span> Cake Shop</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html" class="active">Menu</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i></a></li>
+                    <li><a href="ViewCartServlet"><i class="fas fa-shopping-cart"></i></a></li>
+                    <li class="desktop-only"><span id="nav-user-area"><a href="login.html">Login</a></span></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <section class="menu-hero">
+        <div class="container">
+            <h2>Our Delicious Menu</h2>
+            <p>Freshly baked for your special moments.</p>
+        </div>
+    </section>
+
+    <main class="menu-sections">
+        <div class="container">
+
+            <!-- Signature Creations -->
+            <div class="category-header"><i class="fas fa-crown"></i>
+                <h3>Signature Creations</h3>
+            </div>
+            <div class="cake-grid">
+                <div class="cake-card" data-name="Dark Chocolate">
+                    <img src="Img/DarkChoko.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Dark Chocolate</h4>
+                        <div class="price" id="price-Dark-Chocolate">₹950</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Dark-Chocolate" id="w1-Dark-Chocolate" value="0.5kg"
+                                    checked onchange="updatePrice('Dark-Chocolate', 950)">
+                                <label for="w1-Dark-Chocolate">0.5 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Dark-Chocolate" id="w2-Dark-Chocolate" value="1kg"
+                                    onchange="updatePrice('Dark-Chocolate', 950)">
+                                <label for="w2-Dark-Chocolate">1 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Dark Chocolate">
+                            <input type="hidden" name="price" id="form-price-Dark-Chocolate" value="950">
+                            <input type="hidden" name="weight" id="form-weight-Dark-Chocolate" value="0.5kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cake-card" data-name="Red Velvet">
+                    <img src="Img/RedVelvet.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Red Velvet</h4>
+                        <div class="price" id="price-Red-Velvet">₹800</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Red-Velvet" id="w1-Red-Velvet" value="0.5kg" checked
+                                    onchange="updatePrice('Red-Velvet', 800)">
+                                <label for="w1-Red-Velvet">0.5 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Red-Velvet" id="w2-Red-Velvet" value="1kg"
+                                    onchange="updatePrice('Red-Velvet', 800)">
+                                <label for="w2-Red-Velvet">1 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Red Velvet">
+                            <input type="hidden" name="price" id="form-price-Red-Velvet" value="800">
+                            <input type="hidden" name="weight" id="form-weight-Red-Velvet" value="0.5kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cake-card" data-name="Pista Rose Delight">
+                    <img src="Img/Pista.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Pista Rose Delight</h4>
+                        <div class="price" id="price-Pista-Rose-Delight">₹1100</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Pista-Rose-Delight" id="w1-Pista-Rose-Delight"
+                                    value="0.5kg" checked onchange="updatePrice('Pista-Rose-Delight', 1100)">
+                                <label for="w1-Pista-Rose-Delight">0.5 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Pista-Rose-Delight" id="w2-Pista-Rose-Delight"
+                                    value="1kg" onchange="updatePrice('Pista-Rose-Delight', 1100)">
+                                <label for="w2-Pista-Rose-Delight">1 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Pista Rose Delight">
+                            <input type="hidden" name="price" id="form-price-Pista-Rose-Delight" value="1100">
+                            <input type="hidden" name="weight" id="form-weight-Pista-Rose-Delight" value="0.5kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Classic Favorites -->
+            <div class="category-header"><i class="fas fa-star"></i>
+                <h3>Classic Favorites</h3>
+            </div>
+            <div class="cake-grid">
+                <div class="cake-card" data-name="Classic Vanilla">
+                    <img src="Img/Vanilla.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Classic Vanilla</h4>
+                        <div class="price" id="price-Classic-Vanilla">₹300</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Classic-Vanilla" id="w1-Classic-Vanilla" value="0.5kg"
+                                    checked onchange="updatePrice('Classic-Vanilla', 300)">
+                                <label for="w1-Classic-Vanilla">0.5 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Classic-Vanilla" id="w2-Classic-Vanilla" value="1kg"
+                                    onchange="updatePrice('Classic-Vanilla', 300)">
+                                <label for="w2-Classic-Vanilla">1 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Classic Vanilla">
+                            <input type="hidden" name="price" id="form-price-Classic-Vanilla" value="300">
+                            <input type="hidden" name="weight" id="form-weight-Classic-Vanilla" value="0.5kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cake-card" data-name="Tropical Pineapple">
+                    <img src="Img/PineApple.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Tropical Pineapple</h4>
+                        <div class="price" id="price-Tropical-Pineapple">₹350</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Tropical-Pineapple" id="w1-Tropical-Pineapple"
+                                    value="0.5kg" checked onchange="updatePrice('Tropical-Pineapple', 350)">
+                                <label for="w1-Tropical-Pineapple">0.5 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Tropical-Pineapple" id="w2-Tropical-Pineapple"
+                                    value="1kg" onchange="updatePrice('Tropical-Pineapple', 350)">
+                                <label for="w2-Tropical-Pineapple">1 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Tropical Pineapple">
+                            <input type="hidden" name="price" id="form-price-Tropical-Pineapple" value="350">
+                            <input type="hidden" name="weight" id="form-weight-Tropical-Pineapple" value="0.5kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cake-card" data-name="Black Forest Bliss">
+                    <img src="Img/BlackForest.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Black Forest Bliss</h4>
+                        <div class="price" id="price-Black-Forest-Bliss">₹400</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Black-Forest-Bliss" id="w1-Black-Forest-Bliss"
+                                    value="0.5kg" checked onchange="updatePrice('Black-Forest-Bliss', 400)">
+                                <label for="w1-Black-Forest-Bliss">0.5 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Black-Forest-Bliss" id="w2-Black-Forest-Bliss"
+                                    value="1kg" onchange="updatePrice('Black-Forest-Bliss', 400)">
+                                <label for="w2-Black-Forest-Bliss">1 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Black Forest Bliss">
+                            <input type="hidden" name="price" id="form-price-Black-Forest-Bliss" value="400">
+                            <input type="hidden" name="weight" id="form-weight-Black-Forest-Bliss" value="0.5kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cake-card" data-name="White Forest">
+                    <img src="Img/whiteforest.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>White Forest</h4>
+                        <div class="price" id="price-White-Forest">₹400</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-White-Forest" id="w1-White-Forest" value="0.5kg"
+                                    checked onchange="updatePrice('White-Forest', 400)">
+                                <label for="w1-White-Forest">0.5 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-White-Forest" id="w2-White-Forest" value="1kg"
+                                    onchange="updatePrice('White-Forest', 400)">
+                                <label for="w2-White-Forest">1 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="White Forest">
+                            <input type="hidden" name="price" id="form-price-White-Forest" value="400">
+                            <input type="hidden" name="weight" id="form-weight-White-Forest" value="0.5kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cake-card" data-name="Butterscotch">
+                    <img src="Img/Butterscotch.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Butterscotch</h4>
+                        <div class="price" id="price-Butterscotch">₹500</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Butterscotch" id="w1-Butterscotch" value="0.5kg"
+                                    checked onchange="updatePrice('Butterscotch', 500)">
+                                <label for="w1-Butterscotch">0.5 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Butterscotch" id="w2-Butterscotch" value="1kg"
+                                    onchange="updatePrice('Butterscotch', 500)">
+                                <label for="w2-Butterscotch">1 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Butterscotch">
+                            <input type="hidden" name="price" id="form-price-Butterscotch" value="500">
+                            <input type="hidden" name="weight" id="form-weight-Butterscotch" value="0.5kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cake-card" data-name="Strawberry">
+                    <img src="Img/Strawberrycake.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Strawberry</h4>
+                        <div class="price" id="price-Strawberry">₹400</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Strawberry" id="w1-Strawberry" value="0.5kg" checked
+                                    onchange="updatePrice('Strawberry', 400)">
+                                <label for="w1-Strawberry">0.5 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Strawberry" id="w2-Strawberry" value="1kg"
+                                    onchange="updatePrice('Strawberry', 400)">
+                                <label for="w2-Strawberry">1 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Strawberry">
+                            <input type="hidden" name="price" id="form-price-Strawberry" value="400">
+                            <input type="hidden" name="weight" id="form-weight-Strawberry" value="0.5kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theme Cakes -->
+            <div class="category-header"><i class="fas fa-heart"></i>
+                <h3>Theme Cakes</h3>
+            </div>
+            <div class="cake-grid">
+                <div class="cake-card" data-name="Jungle">
+                    <img src="Img/animal.png" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Jungle</h4>
+                        <div class="price" id="price-Jungle">₹1000</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Jungle" id="w1-Jungle" value="1kg" checked
+                                    onchange="updatePrice('Jungle', 1000)">
+                                <label for="w1-Jungle">1 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Jungle" id="w2-Jungle" value="2kg"
+                                    onchange="updatePrice('Jungle', 1000)">
+                                <label for="w2-Jungle">2 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Jungle">
+                            <input type="hidden" name="price" id="form-price-Jungle" value="1000">
+                            <input type="hidden" name="weight" id="form-weight-Jungle" value="1kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cake-card" data-name="Barbie">
+                    <img src="Img/Barbie1.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Barbie</h4>
+                        <div class="price" id="price-Barbie">₹1000</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Barbie" id="w1-Barbie" value="1kg" checked
+                                    onchange="updatePrice('Barbie', 1000)">
+                                <label for="w1-Barbie">1 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Barbie" id="w2-Barbie" value="2kg"
+                                    onchange="updatePrice('Barbie', 1000)">
+                                <label for="w2-Barbie">2 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Barbie">
+                            <input type="hidden" name="price" id="form-price-Barbie" value="1000">
+                            <input type="hidden" name="weight" id="form-weight-Barbie" value="1kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cake-card" data-name="Space">
+                    <img src="Img/space.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Space</h4>
+                        <div class="price" id="price-Space">₹950</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Space" id="w1-Space" value="1kg" checked
+                                    onchange="updatePrice('Space', 950)">
+                                <label for="w1-Space">1 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Space" id="w2-Space" value="2kg"
+                                    onchange="updatePrice('Space', 950)">
+                                <label for="w2-Space">2 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Space">
+                            <input type="hidden" name="price" id="form-price-Space" value="950">
+                            <input type="hidden" name="weight" id="form-weight-Space" value="1kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cake-card" data-name="Mini Mouse">
+                    <img src="Img/mici.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Mini Mouse</h4>
+                        <div class="price" id="price-Mini-Mouse">₹1000</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Mini-Mouse" id="w1-Mini-Mouse" value="1kg" checked
+                                    onchange="updatePrice('Mini-Mouse', 1000)">
+                                <label for="w1-Mini-Mouse">1 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Mini-Mouse" id="w2-Mini-Mouse" value="2kg"
+                                    onchange="updatePrice('Mini-Mouse', 1000)">
+                                <label for="w2-Mini-Mouse">2 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Mini Mouse">
+                            <input type="hidden" name="price" id="form-price-Mini-Mouse" value="1000">
+                            <input type="hidden" name="weight" id="form-weight-Mini-Mouse" value="1kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cake-card" data-name="Doraemon">
+                    <img src="Img/Dora.png" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Doraemon</h4>
+                        <div class="price" id="price-Doraemon">₹1200</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Doraemon" id="w1-Doraemon" value="1kg" checked
+                                    onchange="updatePrice('Doraemon', 1200)">
+                                <label for="w1-Doraemon">1 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Doraemon" id="w2-Doraemon" value="2kg"
+                                    onchange="updatePrice('Doraemon', 1200)">
+                                <label for="w2-Doraemon">2 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Doraemon">
+                            <input type="hidden" name="price" id="form-price-Doraemon" value="1200">
+                            <input type="hidden" name="weight" id="form-weight-Doraemon" value="1kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cake-card" data-name="Butterfly">
+                    <img src="Img/Butterfly.jpg" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                    <div class="cake-info">
+                        <h4>Butterfly</h4>
+                        <div class="price" id="price-Butterfly">₹1100</div>
+                        <div class="weight-selector">
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Butterfly" id="w1-Butterfly" value="1kg" checked
+                                    onchange="updatePrice('Butterfly', 1100)">
+                                <label for="w1-Butterfly">1 kg</label>
+                            </div>
+                            <div class="weight-option">
+                                <input type="radio" name="weight-Butterfly" id="w2-Butterfly" value="2kg"
+                                    onchange="updatePrice('Butterfly', 1100)">
+                                <label for="w2-Butterfly">2 kg</label>
+                            </div>
+                        </div>
+                        <form action="AddToCartServlet" method="POST">
+                            <input type="hidden" name="cake" value="Butterfly">
+                            <input type="hidden" name="price" id="form-price-Butterfly" value="1100">
+                            <input type="hidden" name="weight" id="form-weight-Butterfly" value="1kg">
+                            <button type="submit" class="btn-add">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Category Header (Only shows if there are extra cakes) -->
+            <div id="extra-cakes-header" class="category-header hidden-item"><i class="fas fa-cookie"></i>
+                <h3>New Collections</h3>
+            </div>
+            <div id="new-cakes-container" class="cake-grid"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Morya Cake Shop. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function updatePrice(id, basePrice) {
+            const radio1 = document.getElementById(`w1-${id}`);
+            const selectedWeight = document.querySelector(`input[name="weight-${id}"]:checked`).value;
+            
+            let price;
+            const isSecondOption = !radio1.checked;
+            
+            if (isSecondOption) {
+                price = basePrice * 2;
+            } else {
+                price = basePrice;
+            }
+            
+            document.getElementById(`price-${id}`).textContent = `₹${price}`;
+            document.getElementById(`form-price-${id}`).value = price;
+            document.getElementById(`form-weight-${id}`).value = selectedWeight;
+        }
+
+        async function syncVisibility() {
+            try {
+                const response = await fetch('GetProductsServlet');
+                if (response.ok) {
+                    const products = await response.json();
+                    const container = document.body; // We'll search for grids in the whole body
+
+                    const categoryOrder = ["Signature Creations", "Classic Favorites", "Theme Cakes"];
+                    
+                    // 1. Clear existing grids
+                    const grids = document.querySelectorAll('.cake-grid');
+                    grids.forEach(g => g.innerHTML = "");
+                    const newCakesContainer = document.getElementById('new-cakes-container');
+                    if(newCakesContainer) newCakesContainer.innerHTML = "";
+
+                    let hasExtra = false;
+
+                    // Group products by category first
+                    const grouped = {};
+                    products.forEach(p => {
+                        if (p.is_hidden == 1 || p.id == -1) return;
+                        if (!grouped[p.category]) grouped[p.category] = [];
+                        grouped[p.category].push(p);
+                    });
+
+                    // Render in predefined category order
+                    categoryOrder.forEach(cat => {
+                        const items = grouped[cat] || [];
+                        const h3s = document.querySelectorAll('.category-header h3');
+                        let targetGrid = null;
+                        for (let h3 of h3s) {
+                            if (h3.innerText.trim() === cat) {
+                                targetGrid = h3.parentElement.nextElementSibling;
+                                break;
+                            }
+                        }
+
+                        if (targetGrid) {
+                            items.forEach(p => {
+                                targetGrid.insertAdjacentHTML('beforeend', createCakeCard(p));
+                            });
+                            delete grouped[cat]; // Mark as handled
+                        }
+                    });
+
+                    // Any remaining categories (newly added)
+                    Object.keys(grouped).forEach(cat => {
+                        hasExtra = true;
+                        grouped[cat].forEach(p => {
+                            if(newCakesContainer) newCakesContainer.insertAdjacentHTML('beforeend', createCakeCard(p));
+                        });
+                    });
+
+                    function createCakeCard(p) {
+                        const cakeId = p.cake_name.replace(/\s+/g, '-');
+                        let w1 = "0.5kg", w2 = "1kg";
+                        if (p.category === "Theme Cakes") {
+                            w1 = "1kg"; w2 = "2kg";
+                        }
+                        return `
+                            <div class="cake-card" data-name="${p.cake_name}">
+                                <img src="${p.img_url}" class="cake-image" onerror="this.src='Img/default-cake.jpg'">
+                                <div class="cake-info">
+                                    <h4>${p.cake_name}</h4>
+                                    <div class="price" id="price-${cakeId}">₹${Math.round(p.price)}</div>
+                                    <div class="weight-selector">
+                                        <div class="weight-option">
+                                            <input type="radio" name="weight-${cakeId}" id="w1-${cakeId}" value="${w1}" checked 
+                                                onchange="updatePrice('${cakeId}', ${p.price})">
+                                            <label for="w1-${cakeId}">${w1.replace('kg',' kg')}</label>
+                                        </div>
+                                        <div class="weight-option">
+                                            <input type="radio" name="weight-${cakeId}" id="w2-${cakeId}" value="${w2}" 
+                                                onchange="updatePrice('${cakeId}', ${p.price})">
+                                            <label for="w2-${cakeId}">${w2.replace('kg',' kg')}</label>
+                                        </div>
+                                    </div>
+                                    <form action="AddToCartServlet" method="POST">
+                                        <input type="hidden" name="cake" value="${p.cake_name}">
+                                        <input type="hidden" name="price" id="form-price-${cakeId}" value="${p.price}">
+                                        <input type="hidden" name="weight" id="form-weight-${cakeId}" value="${w1}">
+                                        <button type="submit" class="btn-add">Add to Cart</button>
+                                    </form>
+                                </div>
+                            </div>`;
+                    }
+
+                    const extraHeader = document.getElementById('extra-cakes-header');
+                    if (extraHeader) {
+                        if (hasExtra) extraHeader.classList.remove('hidden-item');
+                        else extraHeader.classList.add('hidden-item');
+                    }
+                }
+            } catch (e) {
+                console.error("Sync failed", e);
+            }
+        }
+        window.onload = syncVisibility;
+    </script>
+</body>
+
+<script>
+    fetch('SessionServlet').then(r => r.json()).then(d => {
+        const el = document.getElementById('nav-user-area');
+        if (!el) return;
+        if (d.loggedIn) {
+            el.parentElement.style.display = "flex";
+            el.parentElement.style.alignItems = "center";
+            el.parentElement.style.gap = "15px";
+            el.innerHTML = `
+                <span style="color:#a020f0;font-weight:600;font-size:0.9em;">Hi, ${d.username}! 👋</span>
+                <a href="MyOrdersServlet" style="text-decoration:none; color:#333; font-weight:600; font-size:0.9em; border-bottom:2px solid #ff69b4;">My Orders</a>
+                <a href="LogoutServlet" style="color:#e74c3c;font-weight:600;text-decoration:none;padding:5px 12px;border:2px solid #e74c3c;border-radius:20px;transition:0.3s;font-size:0.85em;" onmouseover="this.style.backgroundColor='#e74c3c';this.style.color='white'" onmouseout="this.style.backgroundColor='transparent';this.style.color='#e74c3c'">Logout</a>`;
+        }
+    }).catch(() => { });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('msg') === 'added') {
+        const cake = urlParams.get('cake');
+        Swal.fire({
+            icon: 'success',
+            title: 'Added!',
+            text: cake + ' added to cart.',
+            confirmButtonColor: '#a020f0',
+            width: '320px',
+            padding: '1.25rem'
+        });
+    } else if (urlParams.get('error') === 'add_failed') {
+        Swal.fire({
+            icon: 'error',
+            title: 'Failed',
+            text: 'Failed to add item.',
+            confirmButtonColor: '#a020f0',
+            width: '320px',
+            padding: '1.25rem'
+        });
+    }
+</script>
+
+</html>
